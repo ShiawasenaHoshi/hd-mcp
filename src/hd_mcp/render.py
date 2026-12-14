@@ -112,9 +112,9 @@ VERTICAL_X = {
 }
 
 # Drawing order of lanes where they cross (lower first): the integration trunk,
-# the G-Sacral lanes and 16-48, everything else, and 26-44 on top. Colored
-# halves are painted last, over every lane, as in the usual bodygraph.
-LANE_ORDER = {(16, 48): 1, (5, 15): 1, (2, 14): 1, (29, 46): 1, (26, 44): 3}
+# 16-48 and 26-44, everything else, and the three G-Sacral lanes on top, so
+# 26-44 passes behind them. Colored halves are painted last, over every lane.
+LANE_ORDER = {(16, 48): 1, (26, 44): 1, (5, 15): 3, (2, 14): 3, (29, 46): 3}
 
 # Panels and arrows.
 DESIGN_PANEL = (60, 168)
