@@ -85,5 +85,5 @@ fi
 echo
 echo "Done. Command for Gemini: $LAUNCHER"
 echo "Charts (JSON/PNG/SVG) are saved to $APP_DIR/charts"
-echo "Gemini for macOS: turn on task mode, then add it in Customize > Connectors > Custom > Local MCP (see README)."
+echo "Gemini for macOS: turn on task mode, add it in Customize > Connectors > Custom > Local MCP, attach ~/Documents/HD-карты to a task and mention @human-design (see README)."
 exit 0

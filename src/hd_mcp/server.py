@@ -42,10 +42,30 @@ def bodygraph_view() -> str:
     return (Path(__file__).parent / "ui" / "bodygraph.html").read_text(encoding="utf-8")
 
 
+FALLBACK_DIR = Path.home() / ".local/share/hd-mcp/charts"
+# A visible folder: Gemini for macOS can show a PNG in the chat when this folder is connected to it.
+VISIBLE_DIR = Path.home() / "Documents" / "HD-карты"
+
+
+def _writable(d: Path) -> bool:
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+        probe = d / ".hd-mcp-write-test"
+        probe.write_text("ok")
+        probe.unlink()
+        return True
+    except OSError:
+        return False
+
+
 def _output_dir() -> Path:
-    d = Path(os.environ.get("HD_OUTPUT_DIR", Path.home() / ".local/share/hd-mcp/charts")).expanduser()
-    d.mkdir(parents=True, exist_ok=True)
-    return d
+    """HD_OUTPUT_DIR, else ~/Documents/HD-карты if the sandbox lets us write there, else ~/.local."""
+    candidates = [Path(os.environ["HD_OUTPUT_DIR"]).expanduser()] if os.environ.get("HD_OUTPUT_DIR") else []
+    candidates += [VISIBLE_DIR, FALLBACK_DIR]
+    for d in candidates:
+        if _writable(d):
+            return d
+    raise ChartInputError("No writable folder for chart files")
 
 
 def _slug(s: str) -> str:
@@ -71,7 +91,9 @@ def calculate_chart(
     Returns the chart as JSON (type, strategy, authority, profile, definition, incarnation cross,
     variables, defined/open centers, channels, active and hanging gates, all 26 planetary
     activations with gate.line.color.tone.base) plus 'summary_text', a compact plain-text version.
-    Also saves chart JSON, SVG and PNG files and returns their paths.
+    Also saves chart JSON, SVG and PNG files and returns their paths in `files`.
+    To show the bodygraph picture to the user, display the PNG from `files.png` (in Gemini the
+    folder ~/Documents/HD-карты has to be connected to the chat).
     """
     warnings: list[str] = []
     place_info: dict = {}
@@ -115,6 +137,9 @@ def calculate_chart(
     png = render_png(chart)
     base.with_suffix(".png").write_bytes(png)
     base.with_suffix(".svg").write_text(render_svg(chart), encoding="utf-8")
+    chart["show_picture"] = (
+        f"Bodygraph picture: {base.with_suffix('.png')}. Show this PNG to the user in the chat."
+    )
     chart["files"] = {
         "json": str(base.with_suffix(".json")),
         "png": str(base.with_suffix(".png")),

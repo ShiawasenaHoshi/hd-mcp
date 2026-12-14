@@ -33,14 +33,18 @@ Other tools: `find_place` (resolve a city to coordinates and timezone) and `get_
 
 The server gives **mechanics only**. Interpretations are left to the user's own sources.
 
-## Picture in the chat (MCP Apps)
+## Picture in the chat
 
-`calculate_chart` returns the PNG as an MCP image block and also declares an
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps) view (`ui://human-design/bodygraph.html`)
-that draws it inline. Hosts that support MCP Apps (Claude, ChatGPT, VS Code, Goose…) show the bodygraph in
-the chat. Gemini for macOS 1.153 passes only the first text block of a local tool's result to the model and
-does not render MCP Apps for custom local servers yet, so there the picture is only saved to disk
-(the path is in the result).
+Chart files are saved to `~/Documents/HD-карты` when the server may write there (falls back to
+`~/.local/share/hd-mcp/charts`; override with `HD_OUTPUT_DIR`). The tool result tells the assistant
+the PNG path and asks it to show the picture.
+
+- **Gemini for macOS 1.156+**: works when the folder `~/Documents/HD-карты` is attached to the task
+  (Folders button under the prompt). Gemini then displays the PNG in the chat. It does not show MCP image
+  blocks or MCP Apps for local servers.
+- **Hosts with MCP Apps** (Claude, ChatGPT, VS Code, Goose…): `calculate_chart` also declares an
+  [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) view (`ui://human-design/bodygraph.html`)
+  that draws the bodygraph inline from the image block.
 
 ## How it calculates
 
@@ -77,13 +81,16 @@ back to the built-in Moshier ephemeris).
 
 ### Gemini for macOS
 
-Checked on Gemini 1.153: the app does not pick the server up from the config file; add it in the UI.
+Checked on Gemini 1.153 and 1.156: the app does not pick the server up from the config file; add it in the UI.
 
 1. Settings → Tasks → turn on task mode (local MCP servers work only in Task mode).
 2. Main window → sidebar «More» → Customize → Connectors → «+ Custom» → Local MCP.
-3. Name `human-design`, Command `~/.local/bin/hd-mcp` written as a full path
-   (e.g. `/Users/<you>/.local/bin/hd-mcp`). Full file access is not needed.
-4. In a new chat switch to Task and ask, e.g. "calculate a Human Design chart: 15 May 1990, 14:30, Moscow".
+3. Name `human-design`, Command — the full path `/Users/<you>/.local/bin/hd-mcp`. Full file access is not needed.
+4. New chat → Task → Folders → attach `~/Documents/HD-карты` (for the picture) → type `@human-design`
+   and the request, e.g. "calculate the chart: 15 May 1990, 14:30, Moscow".
+
+Mention `@human-design` explicitly: without it Gemini may try to compute the chart by itself
+(it searched the web for the gate order in our test), which is exactly what this server is meant to prevent.
 
 Any other MCP client: run `~/.local/bin/hd-mcp` over stdio. For Claude Code:
 
