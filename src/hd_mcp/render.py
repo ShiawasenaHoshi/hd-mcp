@@ -199,6 +199,8 @@ def render_svg(chart: dict) -> str:
         "<defs>"
         '<filter id="sh" x="-20%" y="-20%" width="150%" height="150%">'
         '<feDropShadow dx="1.6" dy="2" stdDeviation="1.8" flood-color="#000" flood-opacity="0.32"/></filter>'
+        '<filter id="lsh" x="-10%" y="-10%" width="125%" height="125%">'
+        '<feDropShadow dx="1.8" dy="2.2" stdDeviation="1.4" flood-color="#000" flood-opacity="0.45"/></filter>'
         '<linearGradient id="tri" x1="0" y1="0" x2="1" y2="1">'
         '<stop offset="0" stop-color="#d0d0d0"/><stop offset="1" stop-color="#a9a9a9"/></linearGradient>'
         '<linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1">'
@@ -233,7 +235,8 @@ def render_svg(chart: dict) -> str:
 
     # Backdrop: a grey triangle and a head-and-shoulders silhouette.
     o.append(f'<polygon points="{TRIANGLE}" fill="#e2e2e2"/>')
-    o.append(f'<clipPath id="tc"><polygon points="{TRIANGLE}"/></clipPath>')
+    # The body is cut by the triangle; the head and neck rise above it.
+    o.append(f'<clipPath id="tc"><polygon points="{TRIANGLE}"/><rect x="300" y="0" width="160" height="228"/></clipPath>')
     o.append(f'<path d="{SILHOUETTE}" clip-path="url(#tc)" fill="url(#body)" stroke="#8c8c8c" '
              'stroke-width="0.8"/>')
 
@@ -255,10 +258,11 @@ def render_svg(chart: dict) -> str:
     lanes.append(([GATE_POS[10], junction], _kind(sources.get(10, set()))))
     lanes.append(([GATE_POS[34], on_trunk(SACRAL_JOIN_Y)], _kind(sources.get(34, set()))))
 
-    o.append("<g>")
+    o.append('<g filter="url(#lsh)">')
     for pts, _ in lanes:
         o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_EDGE}" stroke-width="8" '
                  'stroke-linejoin="round" stroke-linecap="round"/>')
+    o.append("</g><g>")
     for pts, _ in lanes:
         o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_FILL}" stroke-width="6.4" '
                  'stroke-linejoin="round" stroke-linecap="round"/>')
