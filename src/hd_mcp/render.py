@@ -257,13 +257,13 @@ def render_svg(chart: dict) -> str:
                 o.append(f'<text x="{x1 - 24}" y="{y + 5}" font-size="13.5" font-weight="bold" fill="{color}" '
                          f'text-anchor="end">{num}</text>')
                 if mark:
-                    o.append(f'<text x="{x1 - 20}" y="{y + 4.5}" font-size="8.5" fill="{color}">{mark}</text>')
+                    o.append(f'<text x="{x1 - 21}" y="{y + 4.5}" font-size="11" fill="{color}">{mark}</text>')
             else:
                 o.append(glyph.format(gx=x1 - 20))
                 o.append(f'<text x="{x1 - 40}" y="{y + 5}" font-size="13.5" font-weight="bold" fill="{color}" '
                          f'text-anchor="end">{num}</text>')
                 if mark:
-                    o.append(f'<text x="{x0 + 10}" y="{y + 4.5}" font-size="8.5" fill="{color}">{mark}</text>')
+                    o.append(f'<text x="{x1 - 70}" y="{y + 4.5}" font-size="11" fill="{color}" text-anchor="end">{mark}</text>')
             o.append(f'<line x1="{x0 + 6}" y1="{y + 15.5:.1f}" x2="{x1 - 6}" y2="{y + 15.5:.1f}" '
                      'stroke="#eef1f5" stroke-width="0.7"/>' if i < len(RENDER_ORDER) - 1 else "")
 
