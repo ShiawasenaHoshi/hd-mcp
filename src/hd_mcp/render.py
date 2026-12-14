@@ -21,19 +21,29 @@ PNG_ZOOM = 1.5              # resvg zoom on top of SCALE -> PNG is 3x layout
 
 RED = "#d7261e"
 BLACK = "#151515"
-PURPLE = "#4b1c7d"
+PURPLE = "#5a2c84"
 LANE_EDGE = "#9b9b9b"
 LANE_FILL = "#ffffff"
 GLYPH = "#c0902a"
 PAGE_BG = "#e1f2e1"
 PANEL_BG = "#f6f8f2"
 
-TAN = "#c9a979"
+TAN = "url(#tan)"
 DEFINED_FILL = {
-    "Head": "#f2df4a", "Ajna": "#8ccf6c", "Throat": TAN, "G": "#e4ed4e",
-    "Heart": "#e46e5c", "Spleen": TAN, "SolarPlexus": TAN,
-    "Sacral": "#e05844", "Root": TAN,
+    "Head": "url(#yellow)", "Ajna": "url(#green)", "Throat": TAN, "G": "url(#lime)",
+    "Heart": "url(#heart)", "Spleen": TAN, "SolarPlexus": TAN,
+    "Sacral": "url(#sacral)", "Root": TAN,
 }
+
+TRIANGLE = "375,16 116,528 634,528"
+# A head in profile (facing left) with neck and shoulders; clipped to the triangle.
+SILHOUETTE = (
+    "M385,44 C413,44 433,62 435,92 C437,118 429,140 417,160 C411,172 411,186 415,198 "
+    "C442,214 482,222 494,236 L700,560 L50,560 L256,236 C283,222 330,214 344,200 "
+    "C344,186 342,174 340,166 C332,165 326,160 326,152 C326,147 322,144 324,140 "
+    "C322,136 324,132 322,128 C318,125 312,122 316,117 C320,112 322,106 322,100 "
+    "C322,92 324,83 330,72 C340,54 360,44 385,44 Z"
+)
 OPEN_FILL = "#ffffff"
 
 CENTER_SHAPES: dict[str, list[tuple[float, float]]] = {
@@ -144,6 +154,20 @@ def _color_line(pts, kind: str | None) -> str:
     return f'<polyline {base} stroke="{RED if kind == "design" else BLACK}"/>'
 
 
+def _marks(fix: dict, x: float, y: float, color: str) -> str:
+    """Exaltation / detriment triangles centered at x, on the text row at y."""
+    out, dx = [], 0.0
+    for key, up in (("exalted", True), ("detriment", False)):
+        if not fix.get(key):
+            continue
+        cx = x + dx
+        pts = ((cx - 4.6, y + 4), (cx + 4.6, y + 4), (cx, y - 4)) if up else \
+              ((cx - 4.6, y - 4), (cx + 4.6, y - 4), (cx, y + 4))
+        out.append(f'<polygon points="{_pts(pts)}" fill="{color}"/>')
+        dx += 11
+    return "".join(out)
+
+
 def _wrap(text: str, width: int) -> list[str]:
     lines, cur = [], ""
     for word in text.split():
@@ -178,7 +202,28 @@ def render_svg(chart: dict) -> str:
         '<linearGradient id="tri" x1="0" y1="0" x2="1" y2="1">'
         '<stop offset="0" stop-color="#d0d0d0"/><stop offset="1" stop-color="#a9a9a9"/></linearGradient>'
         '<linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1">'
-        '<stop offset="0" stop-color="#f3f7fc"/><stop offset="1" stop-color="#d5e1f0"/></linearGradient>'
+        '<stop offset="0" stop-color="#eef8fd"/><stop offset="1" stop-color="#c4e6f7"/></linearGradient>'
+        '<linearGradient id="tan" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#a98656"/><stop offset="1" stop-color="#d9c492"/></linearGradient>'
+        '<linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#e2f550"/><stop offset="1" stop-color="#f3ff8c"/></linearGradient>'
+        '<linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#f0d63c"/><stop offset="1" stop-color="#fbec86"/></linearGradient>'
+        '<linearGradient id="green" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#6fbf55"/><stop offset="1" stop-color="#aee08e"/></linearGradient>'
+        '<linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#d9513e"/><stop offset="1" stop-color="#f2a08e"/></linearGradient>'
+        '<linearGradient id="sacral" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#d23f2e"/><stop offset="1" stop-color="#ee8a72"/></linearGradient>'
+        '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0" stop-color="#f7d27a"/><stop offset="1" stop-color="#c98a2c"/></linearGradient>'
+        '<linearGradient id="body" x1="0" y1="0" x2="0.35" y2="1">'
+        '<stop offset="0" stop-color="#c6c9c8"/><stop offset="0.38" stop-color="#b9b9b9"/>'
+        '<stop offset="1" stop-color="#939393"/></linearGradient>'
+        '<linearGradient id="redarrow" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0" stop-color="#f8a3a0"/><stop offset="1" stop-color="#e2423c"/></linearGradient>'
+        '<linearGradient id="greyarrow" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0" stop-color="#a5a5a5"/><stop offset="1" stop-color="#5e5e5e"/></linearGradient>'
         '<linearGradient id="btn" x1="0" y1="0" x2="0" y2="1">'
         '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdfe8"/></linearGradient>'
         "</defs>",
@@ -186,17 +231,11 @@ def render_svg(chart: dict) -> str:
         f'<rect x="{INFO_X - 10}" width="{VW - INFO_X + 10}" height="{VH}" fill="{PANEL_BG}"/>',
     ]
 
-    # Backdrop: a grey triangle and a plain head-and-shoulders silhouette.
-    o.append(f'<polygon points="375,34 108,528 642,528" fill="url(#tri)"/>')
-    o.append('<clipPath id="tc"><polygon points="375,34 108,528 642,528"/></clipPath>')
-    o.append(
-        '<g clip-path="url(#tc)" fill="#dadada" stroke="#b0b0b0" stroke-width="0.8">'
-        '<path d="M350,186 C334,206 290,206 262,222 C236,238 228,258 226,290 L222,540 L528,540 L524,290 '
-        'C522,258 514,238 488,222 C460,206 416,206 400,186 Z"/>'
-        '<ellipse cx="375" cy="114" rx="50" ry="63"/>'
-        '<rect x="351" y="160" width="48" height="40" stroke="none"/>'
-        '</g>'
-    )
+    # Backdrop: a grey triangle and a head-and-shoulders silhouette.
+    o.append(f'<polygon points="{TRIANGLE}" fill="#e2e2e2"/>')
+    o.append(f'<clipPath id="tc"><polygon points="{TRIANGLE}"/></clipPath>')
+    o.append(f'<path d="{SILHOUETTE}" clip-path="url(#tc)" fill="url(#body)" stroke="#8c8c8c" '
+             'stroke-width="0.8"/>')
 
     # Channel lanes: geometry first, then outline, white lane and colored halves.
     lanes: list[tuple[list, str | None]] = []
@@ -237,10 +276,10 @@ def render_svg(chart: dict) -> str:
     for g, (x, y) in GATE_POS.items():
         if g in sources:
             o.append(f'<ellipse cx="{x}" cy="{y}" rx="7.4" ry="6.3" fill="{PURPLE}"/>'
-                     f'<text x="{x}" y="{y + 3.4:.1f}" font-size="9.4" font-weight="bold" fill="#fff" '
+                     f'<text x="{x}" y="{y + 3.4:.1f}" font-family="Verdana, Helvetica, sans-serif" font-size="8.8" font-weight="bold" fill="#fff" '
                      f'text-anchor="middle">{g}</text>')
         else:
-            o.append(f'<text x="{x}" y="{y + 3.4:.1f}" font-size="9.4" font-weight="bold" fill="#1d1d1d" '
+            o.append(f'<text x="{x}" y="{y + 3.4:.1f}" font-family="Verdana, Helvetica, sans-serif" font-size="8.8" font-weight="bold" fill="#1d1d1d" '
                      f'text-anchor="middle">{g}</text>')
 
     # Activation panels.
@@ -250,33 +289,28 @@ def render_svg(chart: dict) -> str:
         o.append(f'<path d="M{x0},{PANEL_TOP + 20} V{PANEL_TOP + 6} Q{x0},{PANEL_TOP} {x0 + 6},{PANEL_TOP} '
                  f'H{x1 - 6} Q{x1},{PANEL_TOP} {x1},{PANEL_TOP + 6} V{PANEL_TOP + 20} Z" fill="url(#hdr)" '
                  'stroke="#a9bdd6" stroke-width="0.8"/>')
-        o.append(f'<text x="{(x0 + x1) / 2}" y="{PANEL_TOP + 14}" font-size="10.5" font-weight="bold" '
+        o.append(f'<text x="{(x0 + x1) / 2}" y="{PANEL_TOP + 14.5}" font-family="Verdana, Helvetica, sans-serif" font-size="11" font-weight="bold" '
                  f'fill="{color}" text-anchor="middle">{escape(title)}</text>')
         by_planet = {a["planet"]: a for a in chart["activations"][side]}
+        num_font = 'font-family="Verdana, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold"'
         for i, planet in enumerate(RENDER_ORDER):
             a = by_planet.get(planet)
             if not a:
                 continue
-            y = PANEL_TOP + 44 + i * 31.5
+            y = PANEL_TOP + 40 + i * 31.6
             fix = a.get("fixing") or {}
-            mark = ("▲" if fix.get("exalted") else "") + ("▼" if fix.get("detriment") else "")
-            glyph = (f'<text x="{{gx}}" y="{y + 6.5:.1f}" font-size="19" fill="{GLYPH}" stroke="#7d5a12" '
-                     f'stroke-width="0.35" text-anchor="middle">{PLANET_SYMBOLS[planet]}</text>')
+            glyph = (f'<text x="{{gx}}" y="{y + 9:.1f}" font-size="28" font-weight="bold" fill="url(#gold)" '
+                     f'stroke="#9a6a1c" stroke-width="1.5" paint-order="stroke" stroke-linejoin="round" '
+                     f'text-anchor="middle">{PLANET_SYMBOLS[planet]}</text>')
             num = f'{a["gate"]}.{a["line"]}'
             if side == "design":
-                o.append(glyph.format(gx=x0 + 20))
-                o.append(f'<text x="{x1 - 24}" y="{y + 5}" font-size="13.5" font-weight="bold" fill="{color}" '
-                         f'text-anchor="end">{num}</text>')
-                if mark:
-                    o.append(f'<text x="{x1 - 21}" y="{y + 4.5}" font-size="11" fill="{color}">{mark}</text>')
+                o.append(glyph.format(gx=x0 + 17))
+                o.append(f'<text x="{x1 - 34}" y="{y + 5.5}" {num_font} fill="{color}" text-anchor="end">{num}</text>')
+                o.append(_marks(fix, x1 - 24, y, color))
             else:
-                o.append(glyph.format(gx=x1 - 20))
-                o.append(f'<text x="{x1 - 40}" y="{y + 5}" font-size="13.5" font-weight="bold" fill="{color}" '
-                         f'text-anchor="end">{num}</text>')
-                if mark:
-                    o.append(f'<text x="{x1 - 70}" y="{y + 4.5}" font-size="11" fill="{color}" text-anchor="end">{mark}</text>')
-            o.append(f'<line x1="{x0 + 6}" y1="{y + 15.5:.1f}" x2="{x1 - 6}" y2="{y + 15.5:.1f}" '
-                     'stroke="#eef1f5" stroke-width="0.7"/>' if i < len(RENDER_ORDER) - 1 else "")
+                o.append(glyph.format(gx=x1 - 17))
+                o.append(f'<text x="{x1 - 37}" y="{y + 5.5}" {num_font} fill="{color}" text-anchor="end">{num}</text>')
+                o.append(_marks(fix, x0 + 13, y, color))
 
     panel("design", *DESIGN_PANEL, RED, L("ui", "Design"))
     panel("personality", *PERSONALITY_PANEL, BLACK, L("ui", "Personality"))
@@ -288,15 +322,14 @@ def render_svg(chart: dict) -> str:
         if not v:
             continue
         o.append(f'<rect x="{cx - 12}" y="{cy - 13}" width="24" height="26" rx="2.5" fill="url(#btn)" '
-                 'stroke="#9aa3b8" stroke-width="0.9" filter="url(#sh)"/>')
+                 'stroke="#8fa8cf" stroke-width="0.9" filter="url(#sh)"/>')
         d = -1 if v["arrow"] == "Left" else 1
         tip, back = cx + 8 * d, cx - 8 * d
+        fill = "url(#redarrow)" if color == RED else "url(#greyarrow)"
+        edge = "#a3221c" if color == RED else "#3d3d3d"
         o.append(f'<polygon points="{back},{cy - 3.5} {cx},{cy - 3.5} {cx},{cy - 8} {tip},{cy} '
-                 f'{cx},{cy + 8} {cx},{cy + 3.5} {back},{cy + 3.5}" fill="{color}" stroke="#00000033" '
-                 'stroke-width="0.5"/>')
-        ctb = (f'C{v["color"]} T{v["tone"]} B{v["base"]}' if lang == "en"
-               else f'Ц{v["color"]} Т{v["tone"]} Б{v["base"]}')
-        o.append(f'<text x="{cx}" y="{cy + 24}" font-size="7" fill="#666" text-anchor="middle">{ctb}</text>')
+                 f'{cx},{cy + 8} {cx},{cy + 3.5} {back},{cy + 3.5}" fill="{fill}" stroke="{edge}" '
+                 'stroke-width="0.6" stroke-linejoin="round"/>')
 
     # Fact panel.
     inp = chart["input"]
