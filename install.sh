@@ -84,6 +84,11 @@ fi
 
 echo
 echo "Done. Command for Gemini: $LAUNCHER"
-echo "Charts (JSON/PNG/SVG) are saved to $APP_DIR/charts"
+CHARTS_DIR="${HD_OUTPUT_DIR:-$HOME/Documents/HD-карты}"
+if mkdir -p "$CHARTS_DIR" 2>/dev/null; then
+    echo "Charts (JSON/PNG/SVG) are saved to $CHARTS_DIR"
+else
+    echo "Charts (JSON/PNG/SVG) are saved to $APP_DIR/charts"
+fi
 echo "Gemini for macOS: turn on task mode, add it in Customize > Connectors > Custom > Local MCP, attach ~/Documents/HD-карты to a task and mention @human-design (see README)."
 exit 0
