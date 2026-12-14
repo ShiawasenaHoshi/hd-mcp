@@ -101,6 +101,10 @@ JUNCTION_Y = 287.0
 SACRAL_JOIN_Y = 357.0
 SHARED = {(10, 20), (10, 34), (10, 57), (20, 34), (20, 57), (34, 57)}
 
+# Drawing order of lanes where they cross (lower first): the integration trunk,
+# then 16-48 and 26-44, then everything else, and the G-Sacral lanes on top.
+LANE_ORDER = {(16, 48): 1, (26, 44): 1, (5, 15): 3, (2, 14): 3, (29, 46): 3}
+
 # Panels and arrows.
 DESIGN_PANEL = (60, 168)
 PERSONALITY_PANEL = (582, 690)
@@ -241,34 +245,42 @@ def render_svg(chart: dict) -> str:
              'stroke-width="0.8"/>')
 
     # Channel lanes: geometry first, then outline, white lane and colored halves.
-    lanes: list[tuple[list, str | None]] = []
+    # Each lane group is drawn whole (shadow, edge, white lane, colored halves)
+    # in LANE_ORDER, so where lanes cross one passes over the other instead of
+    # merging. The integration trunk is one group so its branches do merge.
+    groups: list[tuple[int, list[tuple[list, str | None]]]] = []
     for a, b, *_ in CHANNELS:
-        if (min(a, b), max(a, b)) in SHARED:
+        key = (min(a, b), max(a, b))
+        if key in SHARED:
             continue
         half_a, half_b = _split([GATE_POS[a], GATE_POS[b]])
-        lanes.append((half_a, _kind(sources.get(a, set()))))
-        lanes.append((half_b, _kind(sources.get(b, set()))))
+        groups.append((LANE_ORDER.get(key, 2), [(half_a, _kind(sources.get(a, set()))),
+                                                (half_b, _kind(sources.get(b, set())))]))
     (x20, y20), (x57, y57) = GATE_POS[TRUNK[0]], GATE_POS[TRUNK[1]]
+
     def on_trunk(y):
         return (x20 + (x57 - x20) * (y - y20) / (y57 - y20), y)
 
     junction = on_trunk(JUNCTION_Y)
-    lanes.append(([GATE_POS[20], junction], _kind(sources.get(20, set()))))
-    lanes.append(([junction, GATE_POS[57]], _kind(sources.get(57, set()))))
-    lanes.append(([GATE_POS[10], junction], _kind(sources.get(10, set()))))
-    lanes.append(([GATE_POS[34], on_trunk(SACRAL_JOIN_Y)], _kind(sources.get(34, set()))))
+    groups.append((0, [
+        ([GATE_POS[20], junction], _kind(sources.get(20, set()))),
+        ([junction, GATE_POS[57]], _kind(sources.get(57, set()))),
+        ([GATE_POS[10], junction], _kind(sources.get(10, set()))),
+        ([GATE_POS[34], on_trunk(SACRAL_JOIN_Y)], _kind(sources.get(34, set()))),
+    ]))
 
-    o.append('<g filter="url(#lsh)">')
-    for pts, _ in lanes:
-        o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_EDGE}" stroke-width="8" '
-                 'stroke-linejoin="round" stroke-linecap="round"/>')
-    o.append("</g><g>")
-    for pts, _ in lanes:
-        o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_FILL}" stroke-width="6.4" '
-                 'stroke-linejoin="round" stroke-linecap="round"/>')
-    for pts, kind in lanes:
-        o.append(_color_line(pts, kind))
-    o.append("</g>")
+    for _, lanes in sorted(groups, key=lambda g: g[0]):
+        o.append('<g filter="url(#lsh)">')
+        for pts, _k in lanes:
+            o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_EDGE}" stroke-width="8" '
+                     'stroke-linejoin="round" stroke-linecap="round"/>')
+        o.append("</g><g>")
+        for pts, _k in lanes:
+            o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_FILL}" stroke-width="6.4" '
+                     'stroke-linejoin="round" stroke-linecap="round"/>')
+        for pts, kind in lanes:
+            o.append(_color_line(pts, kind))
+        o.append("</g>")
 
     # Centers.
     for cid, pts in CENTER_SHAPES.items():
