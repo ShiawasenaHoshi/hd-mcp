@@ -82,10 +82,14 @@ GATE_POS: dict[int, tuple[float, float]] = {
     58: (357, 510), 41: (393, 510),
 }
 
-# The six "integration" channels (10, 20, 34, 57) share lanes through one hub;
-# each gate colors its own branch up to the hub.
-HUB = (318, 300)
-HUB_GATES = (10, 20, 34, 57)
+# Integration channels share lanes, as in the usual bodygraph: one trunk runs
+# from gate 20 to gate 57; gate 10 joins it with a horizontal branch at
+# JUNCTION_Y and gate 34 joins it just above the Spleen at SACRAL_JOIN_Y.
+# Each gate colors its own stretch of the trunk.
+TRUNK = (20, 57)
+JUNCTION_Y = 287.0
+SACRAL_JOIN_Y = 357.0
+SHARED = {(10, 20), (10, 34), (10, 57), (20, 34), (20, 57), (34, 57)}
 
 # Panels and arrows.
 DESIGN_PANEL = (60, 168)
@@ -197,13 +201,20 @@ def render_svg(chart: dict) -> str:
     # Channel lanes: geometry first, then outline, white lane and colored halves.
     lanes: list[tuple[list, str | None]] = []
     for a, b, *_ in CHANNELS:
-        if a in HUB_GATES and b in HUB_GATES:
+        if (min(a, b), max(a, b)) in SHARED:
             continue
         half_a, half_b = _split([GATE_POS[a], GATE_POS[b]])
         lanes.append((half_a, _kind(sources.get(a, set()))))
         lanes.append((half_b, _kind(sources.get(b, set()))))
-    for g in HUB_GATES:
-        lanes.append(([GATE_POS[g], HUB], _kind(sources.get(g, set()))))
+    (x20, y20), (x57, y57) = GATE_POS[TRUNK[0]], GATE_POS[TRUNK[1]]
+    def on_trunk(y):
+        return (x20 + (x57 - x20) * (y - y20) / (y57 - y20), y)
+
+    junction = on_trunk(JUNCTION_Y)
+    lanes.append(([GATE_POS[20], junction], _kind(sources.get(20, set()))))
+    lanes.append(([junction, GATE_POS[57]], _kind(sources.get(57, set()))))
+    lanes.append(([GATE_POS[10], junction], _kind(sources.get(10, set()))))
+    lanes.append(([GATE_POS[34], on_trunk(SACRAL_JOIN_Y)], _kind(sources.get(34, set()))))
 
     o.append("<g>")
     for pts, _ in lanes:
