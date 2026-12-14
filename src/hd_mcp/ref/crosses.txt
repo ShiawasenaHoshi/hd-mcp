@@ -1,0 +1,196 @@
+# Incarnation crosses: ANGLE | NAME | PSun/PEarth | DSun/DEarth
+# Source: humancharts.com listings (incarnation-cross-rax/-jax/-lax), retrieved 2026-12-14;
+# names cross-checked with humandesign.zone/incarnation-cross. Variant numbers (1-4, 1-2) are a
+# common convention; Jovian Archive prints the name without the number.
+RAX | Consciousness 1 | 63/64 | 5/35
+RAX | Consciousness 2 | 35/5 | 63/64
+RAX | Consciousness 3 | 64/63 | 35/5
+RAX | Consciousness 4 | 5/35 | 64/63
+RAX | Contagion 1 | 30/29 | 14/8
+RAX | Contagion 2 | 8/14 | 30/29
+RAX | Contagion 3 | 29/30 | 8/14
+RAX | Contagion 4 | 14/8 | 29/30
+RAX | Eden 1 | 36/6 | 11/12
+RAX | Eden 2 | 12/11 | 36/6
+RAX | Eden 3 | 6/36 | 12/11
+RAX | Eden 4 | 11/12 | 6/36
+RAX | Explanation 1 | 49/4 | 43/23
+RAX | Explanation 2 | 23/43 | 49/4
+RAX | Explanation 3 | 4/49 | 23/43
+RAX | Explanation 4 | 43/23 | 4/49
+RAX | the Four Ways 1 | 24/44 | 19/33
+RAX | the Four Ways 2 | 33/19 | 24/44
+RAX | the Four Ways 3 | 44/24 | 33/19
+RAX | the Four Ways 4 | 19/33 | 44/24
+RAX | Laws 1 | 3/50 | 60/56
+RAX | Laws 2 | 56/60 | 3/50
+RAX | Laws 3 | 50/3 | 56/60
+RAX | Laws 4 | 60/56 | 50/3
+RAX | Maya 1 | 42/32 | 61/62
+RAX | Maya 2 | 62/61 | 42/32
+RAX | Maya 3 | 32/42 | 62/61
+RAX | Maya 4 | 61/62 | 32/42
+RAX | Penetration 1 | 51/57 | 54/53
+RAX | Penetration 2 | 53/54 | 51/57
+RAX | Penetration 3 | 57/51 | 53/54
+RAX | Penetration 4 | 54/53 | 57/51
+RAX | Planning 1 | 37/40 | 9/16
+RAX | Planning 2 | 16/9 | 37/40
+RAX | Planning 3 | 40/37 | 16/9
+RAX | Planning 4 | 9/16 | 40/37
+RAX | Rulership 1 | 22/47 | 26/45
+RAX | Rulership 2 | 45/26 | 22/47
+RAX | Rulership 3 | 47/22 | 45/26
+RAX | Rulership 4 | 26/45 | 47/22
+RAX | Service 1 | 17/18 | 58/52
+RAX | Service 2 | 52/58 | 17/18
+RAX | Service 3 | 18/17 | 52/58
+RAX | Service 4 | 58/52 | 18/17
+RAX | the Sleeping Phoenix 1 | 55/59 | 34/20
+RAX | the Sleeping Phoenix 2 | 20/34 | 55/59
+RAX | the Sleeping Phoenix 3 | 59/55 | 20/34
+RAX | the Sleeping Phoenix 4 | 34/20 | 59/55
+RAX | the Sphinx 1 | 13/7 | 1/2
+RAX | the Sphinx 2 | 2/1 | 13/7
+RAX | the Sphinx 3 | 7/13 | 2/1
+RAX | the Sphinx 4 | 1/2 | 7/13
+RAX | Tension 1 | 21/48 | 38/39
+RAX | Tension 2 | 39/38 | 21/48
+RAX | Tension 3 | 48/21 | 39/38
+RAX | Tension 4 | 38/39 | 48/21
+RAX | the Unexpected 1 | 27/28 | 41/31
+RAX | the Unexpected 2 | 31/41 | 27/28
+RAX | the Unexpected 3 | 28/27 | 31/41
+RAX | the Unexpected 4 | 41/31 | 28/27
+RAX | the Vessel of Love 1 | 25/46 | 10/15
+RAX | the Vessel of Love 2 | 15/10 | 25/46
+RAX | the Vessel of Love 3 | 46/25 | 15/10
+RAX | the Vessel of Love 4 | 10/15 | 46/25
+JUX | Alertness | 44/24 | 7/13
+JUX | Ambition | 54/53 | 32/42
+JUX | Articulation | 12/11 | 25/46
+JUX | Assimilation | 23/43 | 30/29
+JUX | Bargains | 37/40 | 5/35
+JUX | Beginnings | 53/54 | 42/32
+JUX | Behavior | 10/15 | 18/17
+JUX | Caring | 27/28 | 19/33
+JUX | Commitment | 29/30 | 20/34
+JUX | Completion | 42/32 | 60/56
+JUX | Conflict | 6/36 | 15/10
+JUX | Confusion | 64/63 | 45/26  (source typo 46/26 fixed: Earth is opposite Sun on the wheel)
+JUX | Conservation | 32/42 | 56/60
+JUX | Contribution | 8/14 | 55/59
+JUX | Control | 21/48 | 54/53
+JUX | Correction | 18/17 | 39/38
+JUX | Crisis | 36/6 | 10/15
+JUX | Denial | 40/37 | 35/5
+JUX | Depth | 48/21 | 53/54
+JUX | Detail | 62/61 | 3/50
+JUX | Doubts | 63/64 | 26/45
+JUX | the Driver | 2/1 | 49/4
+JUX | Empowering | 14/8 | 59/55
+JUX | Experience | 35/5 | 22/47
+JUX | Experimentation | 16/9 | 63/64
+JUX | Extremes | 15/10 | 17/18
+JUX | Fantasy | 41/31 | 44/24
+JUX | Fates | 30/29 | 34/20
+JUX | Focus | 9/16 | 64/63
+JUX | Formulization | 4/49 | 8/14
+JUX | Grace | 22/47 | 11/12
+JUX | Habits | 5/35 | 47/22
+JUX | Ideas | 11/12 | 46/25
+JUX | Influence | 31/41 | 24/44
+JUX | Innocence | 25/46 | 58/52
+JUX | Insight | 43/23 | 29/30
+JUX | Interaction | 7/13 | 23/43
+JUX | Intuition | 57/51 | 62/61
+JUX | Limitation | 60/56 | 28/27
+JUX | Listening | 13/7 | 43/23
+JUX | Moods | 55/59 | 9/16
+JUX | Mutation | 3/50 | 41/31
+JUX | Need | 19/33 | 1/2
+JUX | Opinions | 17/18 | 38/39
+JUX | Opposition | 38/39 | 57/51
+JUX | Oppression | 47/22 | 12/11
+JUX | Possession | 45/26 | 36/6
+JUX | Power | 34/20 | 40/37
+JUX | Principles | 49/4 | 14/8
+JUX | Provocation | 39/38 | 51/57
+JUX | Rationalization | 24/44 | 13/7
+JUX | Retreat | 33/19 | 2/1
+JUX | Risks | 28/27 | 33/19
+JUX | Self-Expression | 1/2 | 4/49
+JUX | Serendipity | 46/25 | 52/58
+JUX | Shock | 51/57 | 61/62
+JUX | Stillness | 52/58 | 21/48
+JUX | Stimulation | 56/60 | 27/28
+JUX | Strategy | 59/55 | 16/9
+JUX | the Now | 20/34 | 37/40
+JUX | Thinking | 61/62 | 50/3
+JUX | the Trickster | 26/45 | 6/36
+JUX | Values | 50/3 | 31/41
+JUX | Vitality | 58/52 | 48/21
+LAX | Alignment 1 | 27/28 | 19/33
+LAX | Alignment 2 | 28/27 | 33/19
+LAX | the Alpha 1 | 31/41 | 24/44
+LAX | the Alpha 2 | 41/31 | 44/24
+LAX | the Clarion 1 | 51/57 | 61/62
+LAX | the Clarion 2 | 57/51 | 62/61
+LAX | Confrontation 1 | 45/26 | 36/6
+LAX | Confrontation 2 | 26/45 | 6/36
+LAX | Cycles 1 | 53/54 | 42/32
+LAX | Cycles 2 | 54/53 | 32/42
+LAX | Dedication 1 | 23/43 | 30/29
+LAX | Dedication 2 | 43/23 | 29/30
+LAX | Defiance 1 | 2/1 | 49/4
+LAX | Defiance 2 | 1/2 | 4/49
+LAX | Demands 1 | 52/58 | 21/48
+LAX | Demands 2 | 58/52 | 48/21
+LAX | Distraction 1 | 56/60 | 27/28
+LAX | Distraction 2 | 60/56 | 28/27
+LAX | Dominion 1 | 63/64 | 26/45
+LAX | Dominion 2 | 64/63 | 45/26
+LAX | Duality 1 | 20/34 | 37/40
+LAX | Duality 2 | 34/20 | 40/37
+LAX | Education 1 | 12/11 | 25/46
+LAX | Education 2 | 11/12 | 46/25
+LAX | Endeavor 1 | 21/48 | 54/53
+LAX | Endeavor 2 | 48/21 | 53/54
+LAX | Healing 1 | 25/46 | 58/52
+LAX | Healing 2 | 46/25 | 52/58
+LAX | Identification 1 | 16/9 | 63/64
+LAX | Identification 2 | 9/16 | 64/63
+LAX | Incarnation 1 | 24/44 | 13/7
+LAX | Incarnation 2 | 44/24 | 7/13
+LAX | Individualism 1 | 39/38 | 51/57
+LAX | Individualism 2 | 38/39 | 57/51
+LAX | Industry 1 | 30/29 | 34/20
+LAX | Industry 2 | 29/30 | 20/34
+LAX | Informing 1 | 22/47 | 11/12
+LAX | Informing 2 | 47/22 | 12/11
+LAX | Limitation 1 | 42/32 | 60/56
+LAX | Limitation 2 | 32/42 | 56/60
+LAX | Masks 1 | 13/7 | 43/23
+LAX | Masks 2 | 7/13 | 23/43
+LAX | Migration 1 | 37/40 | 5/35
+LAX | Migration 2 | 40/37 | 35/5
+LAX | Obscuration 1 | 62/61 | 3/50
+LAX | Obscuration 2 | 61/62 | 50/3
+LAX | the Plane 1 | 36/6 | 10/15
+LAX | the Plane 2 | 6/36 | 15/10
+LAX | Prevention 1 | 15/10 | 17/18
+LAX | Prevention 2 | 10/15 | 18/17
+LAX | Refinement 1 | 33/19 | 2/1
+LAX | Refinement 2 | 19/33 | 1/2
+LAX | Revolution 1 | 49/4 | 14/8
+LAX | Revolution 2 | 4/49 | 8/14
+LAX | Separation 1 | 35/5 | 22/47
+LAX | Separation 2 | 5/35 | 47/22
+LAX | Spirit 1 | 55/59 | 9/16
+LAX | Spirit 2 | 59/55 | 16/9
+LAX | Uncertainty 1 | 8/14 | 55/59
+LAX | Uncertainty 2 | 14/8 | 59/55
+LAX | Upheaval 1 | 17/18 | 38/39
+LAX | Upheaval 2 | 18/17 | 39/38
+LAX | Wishes 1 | 3/50 | 41/31
+LAX | Wishes 2 | 50/3 | 31/41
