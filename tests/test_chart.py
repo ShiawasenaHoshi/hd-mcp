@@ -264,3 +264,26 @@ def test_chart_ru_fields_and_summary():
     assert c["type"] == "Manifestor" and c["channels"][0]["name"]
     en = compute_chart(utc, lang="en")
     assert "type_ru" not in en and en["summary_text"].startswith("Chart")
+
+
+# ── MCP Apps (inline bodygraph view) ────────────────────────────────
+
+def test_mcp_app_view_is_declared():
+    import asyncio
+    import sys
+
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+
+    async def run():
+        params = StdioServerParameters(command=sys.executable, args=["-m", "hd_mcp.server"])
+        async with stdio_client(params) as (r, w), ClientSession(r, w) as s:
+            await s.initialize()
+            tool = next(t for t in (await s.list_tools()).tools if t.name == "calculate_chart")
+            uri = tool.meta["ui"]["resourceUri"]
+            assert uri.startswith("ui://")
+            res = (await s.read_resource(uri)).contents[0]
+            assert res.mime_type == "text/html;profile=mcp-app"
+            assert "ui/initialize" in res.text and "ui/notifications/tool-result" in res.text
+
+    asyncio.run(run())

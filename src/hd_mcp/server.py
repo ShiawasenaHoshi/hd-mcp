@@ -31,6 +31,16 @@ If the birth place is ambiguous, check the chosen place in the result (input.pla
 
 mcp = MCPServer(name="human-design", instructions=INSTRUCTIONS, version=__version__)
 
+# MCP Apps (SEP-1865): hosts that support it render the bodygraph inline with this view.
+BODYGRAPH_UI = "ui://human-design/bodygraph.html"
+MCP_APP_MIME = "text/html;profile=mcp-app"
+
+
+@mcp.resource(BODYGRAPH_UI, name="bodygraph_view", title="Bodygraph", mime_type=MCP_APP_MIME,
+              description="Shows the bodygraph picture returned by calculate_chart.")
+def bodygraph_view() -> str:
+    return (Path(__file__).parent / "ui" / "bodygraph.html").read_text(encoding="utf-8")
+
 
 def _output_dir() -> Path:
     d = Path(os.environ.get("HD_OUTPUT_DIR", Path.home() / ".local/share/hd-mcp/charts")).expanduser()
@@ -43,7 +53,7 @@ def _slug(s: str) -> str:
     return s[:60] or "chart"
 
 
-@mcp.tool()
+@mcp.tool(meta={"ui": {"resourceUri": BODYGRAPH_UI}, "ui/resourceUri": BODYGRAPH_UI})
 def calculate_chart(
     birth_date: Annotated[str, Field(description="Birth date, YYYY-MM-DD")],
     birth_time: Annotated[str, Field(description="Local clock time of birth, HH:MM (24h), as on the birth certificate")],

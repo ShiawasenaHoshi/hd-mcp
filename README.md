@@ -33,6 +33,15 @@ Other tools: `find_place` (resolve a city to coordinates and timezone) and `get_
 
 The server gives **mechanics only**. Interpretations are left to the user's own sources.
 
+## Picture in the chat (MCP Apps)
+
+`calculate_chart` returns the PNG as an MCP image block and also declares an
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps) view (`ui://human-design/bodygraph.html`)
+that draws it inline. Hosts that support MCP Apps (Claude, ChatGPT, VS Code, Goose…) show the bodygraph in
+the chat. Gemini for macOS 1.153 passes only the first text block of a local tool's result to the model and
+does not render MCP Apps for custom local servers yet, so there the picture is only saved to disk
+(the path is in the result).
+
 ## How it calculates
 
 - Swiss Ephemeris (`pyswisseph`), tropical zodiac, true lunar node (mean node optional).

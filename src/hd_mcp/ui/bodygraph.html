@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodygraph</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; font-family: -apple-system, Helvetica, Arial, sans-serif; }
+  #wrap { padding: 8px; }
+  img { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto; border-radius: 10px; }
+  #status { color: #888; font-size: 13px; text-align: center; padding: 12px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="status">Рисую бодиграф…</div>
+  <img id="chart" alt="Bodygraph" hidden>
+</div>
+<script>
+  // Minimal MCP Apps view (SEP-1865): handshake over postMessage, then render the PNG
+  // that calculate_chart returns as an image content block.
+  let nextId = 1;
+  const pending = new Map();
+  const statusEl = document.getElementById("status");
+  const img = document.getElementById("chart");
+
+  function post(msg) { window.parent.postMessage(Object.assign({ jsonrpc: "2.0" }, msg), "*"); }
+  function request(method, params) {
+    const id = nextId++;
+    post({ id, method, params });
+    return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
+  }
+  function notify(method, params) { post(params === undefined ? { method } : { method, params }); }
+
+  function reportSize() {
+    const h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    const w = Math.ceil(document.documentElement.getBoundingClientRect().width);
+    notify("ui/notifications/size-changed", { width: w, height: h });
+  }
+
+  function render(result) {
+    const blocks = (result && result.content) || [];
+    const image = blocks.find(b => b && b.type === "image" && b.data);
+    if (image) {
+      img.src = "data:" + (image.mimeType || "image/png") + ";base64," + image.data;
+      img.hidden = false;
+      statusEl.hidden = true;
+      img.onload = reportSize;
+    } else if (result && result.isError) {
+      statusEl.textContent = "Не удалось посчитать карту.";
+    } else {
+      statusEl.textContent = "Картинка не пришла (include_image=false?).";
+    }
+    reportSize();
+  }
+
+  window.addEventListener("message", (event) => {
+    const msg = event.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+    if (msg.id !== undefined && pending.has(msg.id) && !msg.method) {
+      const p = pending.get(msg.id); pending.delete(msg.id);
+      msg.error ? p.reject(msg.error) : p.resolve(msg.result);
+      return;
+    }
+    if (msg.method === "ui/notifications/tool-result") render(msg.params);
+    else if (msg.method === "ping" && msg.id !== undefined) post({ id: msg.id, result: {} });
+  });
+
+  request("ui/initialize", {
+    appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
+    appInfo: { name: "hd-mcp bodygraph", version: "1.0.0" },
+    protocolVersion: "2026-01-26",
+  }).then(() => { notify("ui/notifications/initialized"); reportSize(); })
+    .catch((e) => { statusEl.textContent = "Хост не принял виджет: " + (e && e.message || e); reportSize(); });
+
+  new ResizeObserver(reportSize).observe(document.body);
+</script>
+</body>
+</html>
