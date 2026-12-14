@@ -85,5 +85,5 @@ fi
 echo
 echo "Done. Command for Gemini: $LAUNCHER"
 echo "Charts (JSON/PNG/SVG) are saved to $APP_DIR/charts"
-[ "$GEMINI" = 1 ] && echo "Restart Gemini (Cmd+Q, then open it again) to load the server."
+echo "Gemini for macOS: turn on task mode, then add it in Customize > Connectors > Custom > Local MCP (see README)."
 exit 0

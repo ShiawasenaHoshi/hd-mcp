@@ -62,9 +62,19 @@ downloads the Swiss Ephemeris files (`sepl_18.se1`, `semo_18.se1`, ~2 MB) and cr
 launcher `~/.local/bin/hd-mcp`. Everything stays inside `~/.local`, which is what the
 sandbox of the Gemini desktop app for macOS can see.
 
-By default it also registers the server in `~/.gemini/config/mcp_config.json` (with a backup,
-other servers untouched). Flags: `--no-gemini` to skip that, `--no-ephe` to skip the ephemeris
-download (falls back to the built-in Moshier ephemeris).
+It also writes the server into `~/.gemini/config/mcp_config.json` (with a backup, other servers
+untouched); flags: `--no-gemini` to skip that, `--no-ephe` to skip the ephemeris download (falls
+back to the built-in Moshier ephemeris).
+
+### Gemini for macOS
+
+Checked on Gemini 1.153: the app does not pick the server up from the config file; add it in the UI.
+
+1. Settings → Tasks → turn on task mode (local MCP servers work only in Task mode).
+2. Main window → sidebar «More» → Customize → Connectors → «+ Custom» → Local MCP.
+3. Name `human-design`, Command `~/.local/bin/hd-mcp` written as a full path
+   (e.g. `/Users/<you>/.local/bin/hd-mcp`). Full file access is not needed.
+4. In a new chat switch to Task and ask, e.g. "calculate a Human Design chart: 15 May 1990, 14:30, Moscow".
 
 Any other MCP client: run `~/.local/bin/hd-mcp` over stdio. For Claude Code:
 
