@@ -286,11 +286,12 @@ def render_svg(chart: dict) -> str:
 
     ordered = sorted(groups, key=lambda g: g[0])
     for _, lanes in ordered:
-        o.append('<g filter="url(#lsh)">')
-        for pts, _k in lanes:
-            o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_EDGE}" stroke-width="8.4" '
-                     'stroke-linejoin="round" stroke-linecap="round"/>')
-        o.append("</g>")
+        # resvg drops the source stroke inside a drop-shadow group, so the
+        # shadow and the gray edge are drawn separately.
+        edges = [f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_EDGE}" stroke-width="8.6" '
+                 'stroke-linejoin="round" stroke-linecap="round"/>' for pts, _k in lanes]
+        o.append('<g filter="url(#lsh)">' + "".join(edges) + "</g>")
+        o.extend(edges)
         for pts, _k in lanes:
             o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_FILL}" stroke-width="6.4" '
                      'stroke-linejoin="round" stroke-linecap="round"/>')
