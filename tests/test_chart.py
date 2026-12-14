@@ -287,3 +287,30 @@ def test_mcp_app_view_is_declared():
             assert "ui/initialize" in res.text and "ui/notifications/tool-result" in res.text
 
     asyncio.run(run())
+
+
+# ── Line fixing ─────────────────────────────────────────────
+
+def test_fixing_table_is_complete():
+    from hd_mcp.data import FIXING
+    assert len(FIXING) == 384
+    assert FIXING[(3, 6)] == (frozenset({"Sun"}), frozenset({"Pluto"}))
+    assert FIXING[(25, 4)][0] == {"Venus", "Jupiter"}
+
+
+def test_fixing_rule_direct_and_harmonic():
+    from hd_mcp.chart import _apply_fixing
+
+    def act(planet, gate, line):
+        return {"planet": planet, "gate": gate, "line": line}
+
+    pers = [act("Sun", 3, 5), act("Jupiter", 3, 6), act("Saturn", 55, 3)]
+    des = [act("Mars", 19, 1), act("Saturn", 49, 5), act("Earth", 31, 1), act("Moon", 2, 3)]
+    _apply_fixing(pers, des)
+    _apply_fixing(des, pers)
+    m = {f'{a["planet"]} {a["gate"]}.{a["line"]}': a["fixing"] for a in pers + des}
+    assert m["Saturn 55.3"] == {"exalted": True, "detriment": False}     # Saturn exalted in 55.3
+    assert m["Earth 31.1"] == {"exalted": False, "detriment": True}      # Earth in detriment in 31.1
+    assert m["Jupiter 3.6"]["exalted"]           # Sun (exalted in 3.6) sits in gate 3
+    assert m["Saturn 49.5"]["detriment"]         # Mars (detriment in 49.5) sits in harmonic gate 19
+    assert m["Moon 2.3"] == {"exalted": False, "detriment": False}

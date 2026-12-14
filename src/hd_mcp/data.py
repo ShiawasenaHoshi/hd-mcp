@@ -184,3 +184,27 @@ VARIABLE_COLORS = {
 }
 # Tone of the Design Sun = Cognition (sense).
 COGNITION = {1: "Smell", 2: "Taste", 3: "Outer Vision", 4: "Inner Vision", 5: "Feeling", 6: "Touch"}
+
+
+# ── Line fixing (exaltation / detriment) ────────────────────────────
+
+def _load_fixing() -> dict[tuple[int, int], tuple[frozenset[str], frozenset[str]]]:
+    from pathlib import Path
+
+    table = {}
+    for line in (Path(__file__).parent / "ref" / "fixing.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        gate, ln, ex, de = (line.split("\t") + ["", ""])[:4]
+        split = lambda s: frozenset(p.strip() for p in s.split(",") if p.strip())
+        table[(int(gate), int(ln))] = (split(ex), split(de))
+    return table
+
+
+FIXING = _load_fixing()
+
+# A gate's harmonic gates: itself and the gates it forms channels with.
+HARMONIC_GATES: dict[int, set[int]] = {g: {g} for g in range(1, 65)}
+for _a, _b, *_ in CHANNELS:
+    HARMONIC_GATES[_a].add(_b)
+    HARMONIC_GATES[_b].add(_a)

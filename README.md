@@ -19,7 +19,8 @@ recognized from pixels.
 - variables: the four arrows (Determination, Environment, Motivation, Perspective) with side,
   top/bottom, direction, color (with name and left/right sub-type), tone, base, and cognition;
 - defined and open centers, channels (with which side activates each gate), active and hanging gates;
-- all 26 activations: `gate.line.color.tone.base`, longitude, zodiac position;
+- all 26 activations: `gate.line.color.tone.base`, longitude, zodiac position, exaltation ▲ /
+  detriment ▼ (including harmonic fixing);
 - `summary_text`: the same chart in a few lines of text for an LLM;
 - the bodygraph as PNG (attached to the tool result) and SVG; JSON/PNG/SVG are also saved to
   `~/.local/share/hd-mcp/charts/`.

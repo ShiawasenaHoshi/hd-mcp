@@ -12,7 +12,7 @@ import swisseph as swe
 
 from .i18n import localize, tr
 from .data import (
-    COGNITION, CROSSES, VARIABLE_COLORS, VARIABLE_DEFS, CENTER_GATES, CENTER_ORDER, CHANNELS, DEFINITION_NAMES,
+    COGNITION, CROSSES, FIXING, HARMONIC_GATES, VARIABLE_COLORS, VARIABLE_DEFS, CENTER_GATES, CENTER_ORDER, CHANNELS, DEFINITION_NAMES,
     GATE_CENTER, GATE_NAMES, GATE_WIDTH, LINE_WIDTH, MOTORS, PLANETS,
     TYPE_NAMES, WHEEL, WHEEL_START,
 )
@@ -24,6 +24,26 @@ _SWE_IDS = {
     "Mars": swe.MARS, "Jupiter": swe.JUPITER, "Saturn": swe.SATURN, "Uranus": swe.URANUS,
     "Neptune": swe.NEPTUNE, "Pluto": swe.PLUTO,
 }
+
+
+def _apply_fixing(acts: list[dict], other: list[dict]) -> None:
+    """Mark exaltation / detriment on each activation.
+
+    A line is exalted (detriment) when the activating planet is its exalted
+    (detriment) planet, or when such a planet activates the same or a harmonic
+    gate on either side of the chart (the rule used by SharpAstrology and
+    described by Jovian Archive as harmonic fixing).
+    """
+    for a in acts:
+        ex, de = FIXING.get((a["gate"], a["line"]), (frozenset(), frozenset()))
+        harmonic = HARMONIC_GATES[a["gate"]]
+        fixers = {a["planet"]} | {x["planet"] for x in acts + other if x["gate"] in harmonic}
+        a["fixing"] = {"exalted": bool(fixers & ex), "detriment": bool(fixers & de)}
+
+
+def _fix_mark(a: dict) -> str:
+    f = a.get("fixing") or {}
+    return ("▲" if f.get("exalted") else "") + ("▼" if f.get("detriment") else "")
 
 
 class ChartInputError(ValueError):
@@ -280,6 +300,9 @@ def compute_chart(
     pers = _activations(birth_jd, node)
     des = _activations(d_jd, node)
 
+    _apply_fixing(pers, des)
+    _apply_fixing(des, pers)
+
     sources: dict[int, set[str]] = {}
     for side, acts in (("personality", pers), ("design", des)):
         for a in acts:
@@ -399,7 +422,7 @@ def summary_text(c: dict, lang: str = "en") -> str:
         return tr(lang, section, key, key) if ru else key
 
     def acts(side):
-        return ", ".join(f"{plain('planets', a['planet'])} {a['gate']}.{a['line']}" for a in c["activations"][side])
+        return ", ".join(f"{plain('planets', a['planet'])} {a['gate']}.{a['line']}{_fix_mark(a)}" for a in c["activations"][side])
 
     none = ui("none", "none")
     defined = [t("centers", x["id"]) for x in c["centers"] if x["defined"]]
