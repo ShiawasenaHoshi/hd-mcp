@@ -101,6 +101,16 @@ JUNCTION_Y = 287.0
 SACRAL_JOIN_Y = 357.0
 SHARED = {(10, 20), (10, 34), (10, 57), (20, 34), (20, 57), (34, 57)}
 
+# The short channels of the central column run as straight vertical lanes,
+# three abreast, between neighbouring centers (x per channel).
+VERTICAL_X = {
+    (47, 64): 361, (24, 61): 375, (4, 63): 389,          # Head - Ajna
+    (17, 62): 363, (23, 43): 374, (11, 56): 386,         # Ajna - Throat
+    (7, 31): 363, (1, 8): 374, (13, 33): 386,            # Throat - G
+    (5, 15): 363, (2, 14): 374, (29, 46): 386,           # G - Sacral
+    (42, 53): 363, (3, 60): 374, (9, 52): 386,           # Sacral - Root
+}
+
 # Drawing order of lanes where they cross (lower first): the integration trunk,
 # then 16-48 and 26-44, then everything else, and the G-Sacral lanes on top.
 LANE_ORDER = {(16, 48): 1, (26, 44): 1, (5, 15): 3, (2, 14): 3, (29, 46): 3}
@@ -253,7 +263,11 @@ def render_svg(chart: dict) -> str:
         key = (min(a, b), max(a, b))
         if key in SHARED:
             continue
-        half_a, half_b = _split([GATE_POS[a], GATE_POS[b]])
+        ends = [GATE_POS[a], GATE_POS[b]]
+        if key in VERTICAL_X:
+            x = VERTICAL_X[key]
+            ends = [(x, GATE_POS[a][1]), (x, GATE_POS[b][1])]
+        half_a, half_b = _split(ends)
         groups.append((LANE_ORDER.get(key, 2), [(half_a, _kind(sources.get(a, set()))),
                                                 (half_b, _kind(sources.get(b, set())))]))
     (x20, y20), (x57, y57) = GATE_POS[TRUNK[0]], GATE_POS[TRUNK[1]]
