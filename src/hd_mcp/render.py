@@ -22,7 +22,7 @@ PNG_ZOOM = 1.5              # resvg zoom on top of SCALE -> PNG is 3x layout
 RED = "#d7261e"
 BLACK = "#151515"
 PURPLE = "#5a2c84"
-LANE_EDGE = "#9b9b9b"
+LANE_EDGE = "#7d7d7d"
 LANE_FILL = "#ffffff"
 GLYPH = "#c0902a"
 PAGE_BG = "#e1f2e1"
@@ -112,8 +112,9 @@ VERTICAL_X = {
 }
 
 # Drawing order of lanes where they cross (lower first): the integration trunk,
-# then 16-48 and 26-44, then everything else, and the G-Sacral lanes on top.
-LANE_ORDER = {(16, 48): 1, (26, 44): 1, (5, 15): 3, (2, 14): 3, (29, 46): 3}
+# the G-Sacral lanes and 16-48, everything else, and 26-44 on top. Colored
+# halves are painted last, over every lane, as in the usual bodygraph.
+LANE_ORDER = {(16, 48): 1, (5, 15): 1, (2, 14): 1, (29, 46): 1, (26, 44): 3}
 
 # Panels and arrows.
 DESIGN_PANEL = (60, 168)
@@ -214,7 +215,7 @@ def render_svg(chart: dict) -> str:
         '<filter id="sh" x="-20%" y="-20%" width="150%" height="150%">'
         '<feDropShadow dx="1.6" dy="2" stdDeviation="1.8" flood-color="#000" flood-opacity="0.32"/></filter>'
         '<filter id="lsh" x="-10%" y="-10%" width="125%" height="125%">'
-        '<feDropShadow dx="1.8" dy="2.2" stdDeviation="1.4" flood-color="#000" flood-opacity="0.45"/></filter>'
+        '<feDropShadow dx="2.2" dy="2.4" stdDeviation="1.5" flood-color="#000" flood-opacity="0.55"/></filter>'
         '<linearGradient id="tri" x1="0" y1="0" x2="1" y2="1">'
         '<stop offset="0" stop-color="#d0d0d0"/><stop offset="1" stop-color="#a9a9a9"/></linearGradient>'
         '<linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1">'
@@ -283,18 +284,19 @@ def render_svg(chart: dict) -> str:
         ([GATE_POS[34], on_trunk(SACRAL_JOIN_Y)], _kind(sources.get(34, set()))),
     ]))
 
-    for _, lanes in sorted(groups, key=lambda g: g[0]):
+    ordered = sorted(groups, key=lambda g: g[0])
+    for _, lanes in ordered:
         o.append('<g filter="url(#lsh)">')
         for pts, _k in lanes:
-            o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_EDGE}" stroke-width="8" '
+            o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_EDGE}" stroke-width="8.4" '
                      'stroke-linejoin="round" stroke-linecap="round"/>')
-        o.append("</g><g>")
+        o.append("</g>")
         for pts, _k in lanes:
             o.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{LANE_FILL}" stroke-width="6.4" '
                      'stroke-linejoin="round" stroke-linecap="round"/>')
+    for _, lanes in ordered:
         for pts, kind in lanes:
             o.append(_color_line(pts, kind))
-        o.append("</g>")
 
     # Centers.
     for cid, pts in CENTER_SHAPES.items():
