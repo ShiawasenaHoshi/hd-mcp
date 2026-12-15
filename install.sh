@@ -38,15 +38,37 @@ mkdir -p "$APP_DIR" "$BIN_DIR" "$APP_DIR/charts"
 echo "Creating Python environment in $APP_DIR/venv ..."
 # Python itself lands in ~/.local/share/uv/python, also inside ~/.local.
 uv venv --quiet --allow-existing --managed-python --python 3.12 "$APP_DIR/venv"
-uv pip install --quiet --python "$APP_DIR/venv/bin/python" --reinstall-package hd-mcp "$SRC_DIR"
+# Dependencies come only from uv.lock: exact versions, every file checked against its sha256.
+REQS="$APP_DIR/requirements.lock.txt"
+uv export --quiet --project "$SRC_DIR" --frozen --no-dev --no-emit-project --no-header \
+  --format requirements-txt -o "$REQS"
+uv pip install --quiet --python "$APP_DIR/venv/bin/python" --require-hashes -r "$REQS"
+uv pip install --quiet --python "$APP_DIR/venv/bin/python" --no-deps --reinstall-package hd-mcp "$SRC_DIR"
 
+# Swiss Ephemeris files from a fixed commit, verified by sha256.
+EPHE_COMMIT=e28c26536716e03c4530c93d08996e8d1fbb6a23
+sha256_of() { shasum -a 256 "$1" | cut -d' ' -f1; }
+expected_sha() {
+  case "$1" in
+    sepl_18.se1) echo 9f057b316b1890a7f9340d0bf92db96edbab4939dbcc54762b62f6a70a059eb0 ;;
+    semo_18.se1) echo 1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7 ;;
+  esac
+}
 if [ "$WITH_EPHE" = 1 ]; then
   mkdir -p "$APP_DIR/ephe"
   for f in sepl_18.se1 semo_18.se1; do
-    if [ ! -f "$APP_DIR/ephe/$f" ]; then
-      echo "Downloading $f ..."
-      curl -fsSL "https://github.com/aloistr/swisseph/raw/master/ephe/$f" -o "$APP_DIR/ephe/$f"
+    target="$APP_DIR/ephe/$f"
+    if [ -f "$target" ] && [ "$(sha256_of "$target")" = "$(expected_sha "$f")" ]; then
+      continue
     fi
+    echo "Downloading $f ..."
+    curl -fsSL "https://github.com/aloistr/swisseph/raw/$EPHE_COMMIT/ephe/$f" -o "$target.part"
+    if [ "$(sha256_of "$target.part")" != "$(expected_sha "$f")" ]; then
+      rm -f "$target.part"
+      echo "Checksum mismatch for $f, not installed." >&2
+      exit 1
+    fi
+    mv "$target.part" "$target"
   done
 fi
 

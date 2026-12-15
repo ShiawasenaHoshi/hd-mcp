@@ -68,11 +68,14 @@ the PNG path and asks it to show the picture.
 ## Install (macOS / Linux)
 
 ```bash
-git clone https://github.com/ShiawasenaHoshi/hd-mcp && cd hd-mcp && ./install.sh
+cd ~/Downloads && curl -fsSL https://github.com/ShiawasenaHoshi/hd-mcp/archive/refs/tags/v0.2.0.zip -o hd-mcp.zip && unzip -oq hd-mcp.zip && cd hd-mcp-0.2.0 && ./install.sh
 ```
 
+This installs a tagged release (see Releases for the latest; run the same command to update).
 The script installs `uv` if missing, creates a virtualenv under `~/.local/share/hd-mcp/`,
-downloads the Swiss Ephemeris files (`sepl_18.se1`, `semo_18.se1`, ~2 MB) and creates the
+installs dependencies only from `uv.lock` with sha256 checks (`--require-hashes`),
+downloads the Swiss Ephemeris files (`sepl_18.se1`, `semo_18.se1`, ~2 MB) from a fixed commit
+and verifies their sha256, and creates the
 launcher `~/.local/bin/hd-mcp`. Everything stays inside `~/.local`, which is what the
 sandbox of the Gemini desktop app for macOS can see.
 

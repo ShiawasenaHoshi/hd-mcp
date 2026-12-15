@@ -1,6 +1,6 @@
 [project]
 name = "hd-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local MCP server that calculates Human Design bodygraphs (Swiss Ephemeris)"
 readme = "README.md"
 license = "AGPL-3.0-or-later"

@@ -46,11 +46,13 @@
 ## Установка
 
 ```bash
-git clone https://github.com/ShiawasenaHoshi/hd-mcp && cd hd-mcp && ./install.sh
+cd ~/Downloads && curl -fsSL https://github.com/ShiawasenaHoshi/hd-mcp/archive/refs/tags/v0.2.0.zip -o hd-mcp.zip && unzip -oq hd-mcp.zip && cd hd-mcp-0.2.0 && ./install.sh
 ```
 
+Ставится помеченный релиз (последний — в Releases); обновление — та же команда с новым номером.
 Всё ставится в `~/.local` (это видит песочница Gemini для Mac): uv, Python, venv, эфемериды Swiss
-Ephemeris, запускалка `~/.local/bin/hd-mcp`. Флаги: `--no-gemini`, `--no-ephe`.
+Ephemeris, запускалка `~/.local/bin/hd-mcp`. Зависимости — только из `uv.lock` с проверкой sha256,
+эфемериды — с фиксированного коммита, тоже с проверкой sha256. Флаги: `--no-gemini`, `--no-ephe`.
 
 ### Подключение к Gemini для Mac
 
