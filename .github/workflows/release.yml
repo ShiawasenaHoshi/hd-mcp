@@ -1,0 +1,19 @@
+# Attach a zip with a stable name (hd-mcp.zip, top folder "hd-mcp") to every
+# release, so the install command can use releases/latest/download/hd-mcp.zip.
+name: release-asset
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - run: git archive --format=zip --prefix=hd-mcp/ -o hd-mcp.zip HEAD
+      - run: gh release upload "${{ github.event.release.tag_name }}" hd-mcp.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
