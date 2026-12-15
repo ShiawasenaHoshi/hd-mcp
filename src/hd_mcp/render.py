@@ -363,6 +363,9 @@ def render_svg(chart: dict) -> str:
         o.append(f'<polygon points="{back},{cy - 3.5} {cx},{cy - 3.5} {cx},{cy - 8} {tip},{cy} '
                  f'{cx},{cy + 8} {cx},{cy + 3.5} {back},{cy + 3.5}" fill="{fill}" stroke="{edge}" '
                  'stroke-width="0.6" stroke-linejoin="round"/>')
+        ctb = (f'C{v["color"]} T{v["tone"]} B{v["base"]}' if lang == "en"
+               else f'Ц{v["color"]} Т{v["tone"]} Б{v["base"]}')
+        o.append(f'<text x="{cx}" y="{cy + 24}" font-size="8" fill="#555" text-anchor="middle">{ctb}</text>')
 
     # Fact panel.
     inp = chart["input"]
